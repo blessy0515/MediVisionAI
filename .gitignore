@@ -27,3 +27,15 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Python / ML
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/data/
+backend/runs/
+backend/models/*.pt
+backend/gradcam_out/
+*.pt
+*.pth

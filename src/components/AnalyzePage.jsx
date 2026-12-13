@@ -2,10 +2,12 @@ import React, { useState, useRef } from 'react';
 import UploadZone from './UploadZone';
 import ImagePreview from './ImagePreview';
 import LoadingSpinner from './LoadingSpinner';
+import { predictImage } from '../services/api';
 import '../styles/AnalyzePage.css';
 
 const AnalyzePage = ({ uploadedImages, setUploadedImages, onAnalysisComplete }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
 
   const handleFiles = (files) => {
@@ -30,24 +32,22 @@ const AnalyzePage = ({ uploadedImages, setUploadedImages, onAnalysisComplete }) 
     setUploadedImages(newImages);
   };
 
-  const analyzeImages = () => {
+  const analyzeImages = async () => {
     setIsLoading(true);
-
-    // Simulate AI processing
-    setTimeout(() => {
-      const diagnoses = ['Normal', 'Bacterial Pneumonia', 'Viral Pneumonia'];
-      const diagnosis = diagnoses[Math.floor(Math.random() * diagnoses.length)];
-      const confidence = (85 + Math.random() * 13).toFixed(1);
-
-      const results = {
-        image: uploadedImages[0],
-        diagnosis: diagnosis,
-        confidence: confidence
-      };
-
-      setIsLoading(false);
+    setError(null);
+    try {
+      // One request per image; the backend returns diagnosis + Grad-CAM overlay.
+      const results = [];
+      for (const [i, image] of uploadedImages.entries()) {
+        const prediction = await predictImage(image, { filename: `xray-${i + 1}.png` });
+        results.push({ image, ...prediction });
+      }
       onAnalysisComplete(results);
-    }, 3000);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -85,6 +85,12 @@ const AnalyzePage = ({ uploadedImages, setUploadedImages, onAnalysisComplete }) 
         >
           {isLoading ? 'Analyzing...' : '🔬 Analyze Images'}
         </button>
+
+        {error && (
+          <div className="analyze-error" role="alert">
+            <strong>Analysis failed:</strong> {error}
+          </div>
+        )}
 
         <input
           type="file"
