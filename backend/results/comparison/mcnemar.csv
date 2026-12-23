@@ -1,0 +1,4 @@
+best,other,a_right_b_wrong,a_wrong_b_right,p_value
+simple_cnn,resnet50,31,14,0.017072661093788417
+simple_cnn,efficientnet_b0,37,20,0.03406919514414398
+simple_cnn,densenet121,25,21,0.6582534143112833

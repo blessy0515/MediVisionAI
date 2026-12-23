@@ -1,0 +1,11 @@
+Accuracy           0.8958
+Macro  P/R/F1      0.8882 / 0.8904 / 0.8863
+Macro  ROC-AUC     0.9682
+ECE                0.0569
+
+class                     prec  recall      f1     auc      n
+Normal                   0.985   0.842   0.908   0.977    234
+Bacterial Pneumonia      0.900   0.971   0.934   0.979    242
+Viral Pneumonia          0.779   0.858   0.817   0.948    148
+
+Pneumonia vs Normal: sensitivity 0.992, specificity 0.842, AUC 0.977

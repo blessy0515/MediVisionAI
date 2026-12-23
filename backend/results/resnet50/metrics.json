@@ -1,0 +1,147 @@
+{
+  "model": "resnet50",
+  "pretrained": true,
+  "params": 23514179,
+  "best_epoch": 11,
+  "epochs_run": 15,
+  "train_minutes": 7.85,
+  "latency_ms": 9.07,
+  "device": "cuda",
+  "img_size": 224,
+  "val": {
+    "n": 763,
+    "accuracy": 0.8112712975098296,
+    "precision_macro": 0.798920570682823,
+    "recall_macro": 0.8077028892246284,
+    "f1_macro": 0.802971039575401,
+    "precision_weighted": 0.8124133169712539,
+    "recall_weighted": 0.8112712975098296,
+    "f1_weighted": 0.8114866940040566,
+    "auc_macro": 0.9182308869768011,
+    "average_precision_macro": 0.8395385459932445,
+    "ece": 0.05971402156399869,
+    "per_class": {
+      "Normal": {
+        "precision": 0.944954128440367,
+        "recall": 0.9809523809523809,
+        "f1": 0.9626168224299065,
+        "support": 210,
+        "auc": 0.9979764057521743,
+        "average_precision": 0.9938833250853523
+      },
+      "Bacterial Pneumonia": {
+        "precision": 0.8352272727272727,
+        "recall": 0.7989130434782609,
+        "f1": 0.8166666666666667,
+        "support": 368,
+        "auc": 0.9060195376995047,
+        "average_precision": 0.882886641405756
+      },
+      "Viral Pneumonia": {
+        "precision": 0.616580310880829,
+        "recall": 0.6432432432432432,
+        "f1": 0.6296296296296297,
+        "support": 185,
+        "auc": 0.8506967174787243,
+        "average_precision": 0.6418456714886254
+      }
+    },
+    "pneumonia_vs_normal": {
+      "sensitivity": 0.9783001808318263,
+      "specificity": 0.9809523809523809,
+      "precision": 0.9926605504587156,
+      "auc": 0.9979764057521742,
+      "tp": 541,
+      "tn": 206,
+      "fp": 4,
+      "fn": 12,
+      "f1": 0.9854280510018214
+    },
+    "confusion_matrix": [
+      [
+        206,
+        0,
+        4
+      ],
+      [
+        4,
+        294,
+        70
+      ],
+      [
+        8,
+        58,
+        119
+      ]
+    ],
+    "loss": 0.4940193694275297
+  },
+  "test": {
+    "n": 624,
+    "accuracy": 0.8685897435897436,
+    "precision_macro": 0.8628082952782306,
+    "recall_macro": 0.8672480490662308,
+    "f1_macro": 0.8583290315357021,
+    "precision_weighted": 0.8864345794849956,
+    "recall_weighted": 0.8685897435897436,
+    "f1_weighted": 0.8712351461131373,
+    "auc_macro": 0.9526337158578827,
+    "average_precision_macro": 0.9042755646673853,
+    "ece": 0.034634860710073725,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9840425531914894,
+        "recall": 0.7905982905982906,
+        "f1": 0.8767772511848341,
+        "support": 234,
+        "auc": 0.9680692526846373,
+        "average_precision": 0.9679987716219621
+      },
+      "Bacterial Pneumonia": {
+        "precision": 0.9087301587301587,
+        "recall": 0.9462809917355371,
+        "f1": 0.9271255060728745,
+        "support": 242,
+        "auc": 0.9684998485569642,
+        "average_precision": 0.9469041973843431
+      },
+      "Viral Pneumonia": {
+        "precision": 0.6956521739130435,
+        "recall": 0.8648648648648649,
+        "f1": 0.7710843373493976,
+        "support": 148,
+        "auc": 0.9213320463320465,
+        "average_precision": 0.797923724995851
+      }
+    },
+    "pneumonia_vs_normal": {
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.7905982905982906,
+      "precision": 0.8876146788990825,
+      "auc": 0.9680692526846373,
+      "tp": 387,
+      "tn": 185,
+      "fp": 49,
+      "fn": 3,
+      "f1": 0.937046004842615
+    },
+    "confusion_matrix": [
+      [
+        185,
+        4,
+        45
+      ],
+      [
+        2,
+        229,
+        11
+      ],
+      [
+        1,
+        19,
+        128
+      ]
+    ],
+    "loss": 0.42279700743846405
+  }
+}
